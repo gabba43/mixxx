@@ -1727,6 +1727,7 @@ add_library(
   src/util/taskmonitor.cpp
   src/util/time.cpp
   src/util/timer.cpp
+  src/util/touchlongpressfilter.cpp
   src/util/valuetransformer.cpp
   src/util/versionstore.cpp
   src/util/widgethelper.cpp
@@ -3041,6 +3042,7 @@ if(BUILD_TESTING)
     src/test/synctrackmetadatatest.cpp
     src/test/tableview_test.cpp
     src/test/taglibtest.cpp
+    src/test/touch_and_dialog_test.cpp
     src/test/trackdao_test.cpp
     src/test/trackexport_test.cpp
     src/test/trackmetadata_test.cpp

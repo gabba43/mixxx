@@ -3,7 +3,6 @@
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
-#include <QInputDialog>
 #include <QKeyEvent>
 
 #include "controllers/controller.h"
@@ -32,6 +31,7 @@
 #include "util/desktophelper.h"
 #include "util/parented_ptr.h"
 #include "util/string.h"
+#include "util/widgethelper.h"
 #include "widget/wcollapsiblegroupbox.h"
 
 namespace {
@@ -994,7 +994,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
     while (!validMappingName) {
         QString userDir = m_pUserDir;
         bool ok = false;
-        mappingName = QInputDialog::getText(nullptr,
+        mappingName = mixxx::widgethelper::getTextInput(this,
                 saveMappingTitle,
                 saveMappingLabel,
                 QLineEdit::Normal,
@@ -1007,7 +1007,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
             return QString();
         }
         if (mappingName.isEmpty()) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(this,
                     savingFailedTitle,
                     invalidNameLabel);
             continue;
@@ -1015,7 +1015,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
         // While / is allowed for the display name we can't use it for the file name.
         QString newFilePath = mappingNameToPath(userDir, mappingName);
         if (QFile::exists(newFilePath)) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(this,
                     savingFailedTitle,
                     fileExistsLabel);
             continue;

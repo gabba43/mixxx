@@ -2,7 +2,6 @@
 
 #include <QAction>
 #include <QFileInfo>
-#include <QInputDialog>
 #include <QList>
 #include <QSqlTableModel>
 #include <QStandardPaths>
@@ -23,6 +22,7 @@
 #include "util/assert.h"
 #include "util/defs.h"
 #include "util/file.h"
+#include "util/widgethelper.h"
 #include "widget/wlibrary.h"
 #include "widget/wlibrarysidebar.h"
 #include "widget/wlibrarytextbrowser.h"
@@ -275,7 +275,7 @@ void BasePlaylistFeature::slotRenamePlaylist() {
 
     while (!validNameGiven) {
         bool ok = false;
-        newName = QInputDialog::getText(nullptr,
+        newName = mixxx::widgethelper::getTextInput(nullptr,
                 tr("Rename Playlist"),
                 tr("Enter new name for playlist:"),
                 QLineEdit::Normal,
@@ -289,11 +289,11 @@ void BasePlaylistFeature::slotRenamePlaylist() {
         int existingId = m_playlistDao.getPlaylistIdFromName(newName);
 
         if (existingId != kInvalidPlaylistId) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Renaming Playlist Failed"),
                     tr("A playlist by that name already exists."));
         } else if (newName.isEmpty()) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Renaming Playlist Failed"),
                     tr("A playlist cannot have a blank name."));
         } else {
@@ -317,7 +317,7 @@ void BasePlaylistFeature::slotDuplicatePlaylist() {
 
     while (!validNameGiven) {
         bool ok = false;
-        name = QInputDialog::getText(nullptr,
+        name = mixxx::widgethelper::getTextInput(nullptr,
                 tr("Duplicate Playlist"),
                 tr("Enter name for new playlist:"),
                 QLineEdit::Normal,
@@ -332,11 +332,11 @@ void BasePlaylistFeature::slotDuplicatePlaylist() {
         int existingId = m_playlistDao.getPlaylistIdFromName(name);
 
         if (existingId != kInvalidPlaylistId) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Playlist Creation Failed"),
                     tr("A playlist by that name already exists."));
         } else if (name.isEmpty()) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Playlist Creation Failed"),
                     tr("A playlist cannot have a blank name."));
         } else {
@@ -369,7 +369,7 @@ void BasePlaylistFeature::slotCreatePlaylist() {
 
     while (!validNameGiven) {
         bool ok = false;
-        name = QInputDialog::getText(nullptr,
+        name = mixxx::widgethelper::getTextInput(nullptr,
                 tr("Create New Playlist"),
                 tr("Enter name for new playlist:"),
                 QLineEdit::Normal,
@@ -383,11 +383,11 @@ void BasePlaylistFeature::slotCreatePlaylist() {
         int existingId = m_playlistDao.getPlaylistIdFromName(name);
 
         if (existingId != kInvalidPlaylistId) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Playlist Creation Failed"),
                     tr("A playlist by that name already exists."));
         } else if (name.isEmpty()) {
-            QMessageBox::warning(nullptr,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     tr("Playlist Creation Failed"),
                     tr("A playlist cannot have a blank name."));
         } else {
@@ -398,7 +398,7 @@ void BasePlaylistFeature::slotCreatePlaylist() {
     int playlistId = m_playlistDao.createPlaylist(name);
 
     if (playlistId == kInvalidPlaylistId) {
-        QMessageBox::warning(nullptr,
+        mixxx::widgethelper::showWarningDialog(nullptr,
                 tr("Playlist Creation Failed"),
                 tr("An unknown error occurred while creating playlist: ") + name);
     }

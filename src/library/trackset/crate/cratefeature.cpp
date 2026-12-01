@@ -1,6 +1,5 @@
 #include "library/trackset/crate/cratefeature.h"
 
-#include <QInputDialog>
 #include <QLineEdit>
 #include <QMenu>
 #include <QStandardPaths>
@@ -24,6 +23,7 @@
 #include "util/defs.h"
 #include "util/dnd.h"
 #include "util/file.h"
+#include "util/widgethelper.h"
 #include "widget/wlibrary.h"
 #include "widget/wlibrarysidebar.h"
 #include "widget/wlibrarytextbrowser.h"
@@ -476,7 +476,7 @@ void CrateFeature::slotRenameCrate() {
         for (;;) {
             bool ok = false;
             auto newName =
-                    QInputDialog::getText(nullptr,
+                    mixxx::widgethelper::getTextInput(nullptr,
                             tr("Rename Crate"),
                             tr("Enter new name for crate:"),
                             QLineEdit::Normal,
@@ -487,13 +487,13 @@ void CrateFeature::slotRenameCrate() {
                 return;
             }
             if (newName.isEmpty()) {
-                QMessageBox::warning(nullptr,
+                mixxx::widgethelper::showWarningDialog(nullptr,
                         tr("Renaming Crate Failed"),
                         tr("A crate cannot have a blank name."));
                 continue;
             }
             if (m_pTrackCollection->crates().readCrateByName(newName)) {
-                QMessageBox::warning(nullptr,
+                mixxx::widgethelper::showWarningDialog(nullptr,
                         tr("Renaming Crate Failed"),
                         tr("A crate by that name already exists."));
                 continue;

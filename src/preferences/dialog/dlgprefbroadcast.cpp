@@ -1,7 +1,6 @@
 #include "preferences/dialog/dlgprefbroadcast.h"
 
 #include <QHeaderView>
-#include <QInputDialog>
 #include <QMessageBox>
 
 // this is needed to define SHOUT_META_* macros used in version guard
@@ -15,6 +14,7 @@
 #include "preferences/broadcastsettingsmodel.h"
 #include "recording/defs_recording.h"
 #include "util/logger.h"
+#include "util/widgethelper.h"
 
 namespace {
 constexpr int kColumnEnabled = 0;
@@ -636,9 +636,12 @@ void DlgPrefBroadcast::btnRenameConnectionClicked() {
 
         bool ok = false;
         QString newName =
-                QInputDialog::getText(this, tr("Renaming '%1'").arg(profileName),
+                mixxx::widgethelper::getTextInput(this,
+                        tr("Renaming '%1'").arg(profileName),
                         tr("New name for '%1':").arg(profileName),
-                        QLineEdit::Normal, profileName, &ok);
+                        QLineEdit::Normal,
+                        profileName,
+                        &ok);
         if (ok && newName != profileName) {
             BroadcastProfilePtr existingProfile = m_pSettingsModel->getProfileByName(newName);
             if (!existingProfile) {
@@ -647,7 +650,7 @@ void DlgPrefBroadcast::btnRenameConnectionClicked() {
                 getValuesFromProfile(m_pProfileListSelection);
             } else {
                 // Requested name different from current name but already used
-                QMessageBox::warning(this,
+                mixxx::widgethelper::showWarningDialog(this,
                         tr("Action failed"),
                         tr("Can't rename '%1' to '%2': name already in use")
                                 .arg(profileName, newName));

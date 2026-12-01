@@ -1,12 +1,12 @@
 #include "library/trackset/crate/cratefeaturehelper.h"
 
-#include <QInputDialog>
 #include <QLineEdit>
 
 #include "library/trackcollection.h"
 #include "library/trackset/crate/crate.h"
 #include "library/trackset/crate/cratesummary.h"
 #include "moc_cratefeaturehelper.cpp"
+#include "util/widgethelper.h"
 
 CrateFeatureHelper::CrateFeatureHelper(
         TrackCollection* pTrackCollection,
@@ -40,7 +40,7 @@ CrateId CrateFeatureHelper::createEmptyCrate() {
     for (;;) {
         bool ok = false;
         auto newName =
-                QInputDialog::getText(
+                mixxx::widgethelper::getTextInput(
                         nullptr,
                         tr("Create New Crate"),
                         tr("Enter name for new crate:"),
@@ -52,14 +52,14 @@ CrateId CrateFeatureHelper::createEmptyCrate() {
             return CrateId();
         }
         if (newName.isEmpty()) {
-            QMessageBox::warning(
+            mixxx::widgethelper::showWarningDialog(
                     nullptr,
                     tr("Creating Crate Failed"),
                     tr("A crate cannot have a blank name."));
             continue;
         }
         if (m_pTrackCollection->crates().readCrateByName(newName)) {
-            QMessageBox::warning(
+            mixxx::widgethelper::showWarningDialog(
                     nullptr,
                     tr("Creating Crate Failed"),
                     tr("A crate by that name already exists."));
@@ -79,7 +79,7 @@ CrateId CrateFeatureHelper::createEmptyCrate() {
         DEBUG_ASSERT(!newCrateId.isValid());
         qWarning() << "Failed to create new crate"
                    << "->" << newCrate.getName();
-        QMessageBox::warning(
+        mixxx::widgethelper::showWarningDialog(
                 nullptr,
                 tr("Creating Crate Failed"),
                 tr("An unknown error occurred while creating crate: ") + newCrate.getName());
@@ -96,7 +96,7 @@ CrateId CrateFeatureHelper::duplicateCrate(const Crate& oldCrate) {
     for (;;) {
         bool ok = false;
         auto newName =
-                QInputDialog::getText(
+                mixxx::widgethelper::getTextInput(
                         nullptr,
                         tr("Duplicate Crate"),
                         tr("Enter name for new crate:"),
@@ -108,14 +108,14 @@ CrateId CrateFeatureHelper::duplicateCrate(const Crate& oldCrate) {
             return CrateId();
         }
         if (newName.isEmpty()) {
-            QMessageBox::warning(
+            mixxx::widgethelper::showWarningDialog(
                     nullptr,
                     tr("Duplicating Crate Failed"),
                     tr("A crate cannot have a blank name."));
             continue;
         }
         if (m_pTrackCollection->crates().readCrateByName(newName)) {
-            QMessageBox::warning(
+            mixxx::widgethelper::showWarningDialog(
                     nullptr,
                     tr("Duplicating Crate Failed"),
                     tr("A crate by that name already exists."));

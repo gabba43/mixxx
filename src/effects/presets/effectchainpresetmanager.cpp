@@ -2,7 +2,6 @@
 
 #include <QDir>
 #include <QFileDialog>
-#include <QInputDialog>
 #include <QMessageBox>
 
 #include "effects/backends/builtin/biquadfullkilleqeffect.h"
@@ -14,6 +13,7 @@
 #include "effects/presets/effectxmlelements.h"
 #include "moc_effectchainpresetmanager.cpp"
 #include "util/filename.h"
+#include "util/widgethelper.h"
 #include "util/xml.h"
 
 namespace {
@@ -268,7 +268,7 @@ bool EffectChainPresetManager::renamePreset(const QString& oldName) {
     while (newName.isEmpty() || m_effectChainPresets.contains(newName) ||
             newName == kNoEffectString) {
         bool okay = false;
-        newName = QInputDialog::getText(nullptr,
+        newName = mixxx::widgethelper::getTextInput(nullptr,
                 tr("Rename effect chain preset"),
                 errorText + "\n" + tr("New name for effect chain preset") +
                         QStringLiteral(" \"") + oldName + QStringLiteral("\""),
@@ -458,7 +458,7 @@ bool EffectChainPresetManager::savePreset(EffectChainPresetPointer pPreset) {
     }
     while (name.isEmpty() || m_effectChainPresets.contains(name) || name == kNoEffectString) {
         bool okay = false;
-        name = QInputDialog::getText(nullptr,
+        name = mixxx::widgethelper::getTextInput(nullptr,
                 tr("Save preset for effect chain"),
                 errorText + "\n" + tr("Name for new effect chain preset:"),
                 QLineEdit::Normal,
