@@ -994,7 +994,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
     while (!validMappingName) {
         QString userDir = m_pUserDir;
         bool ok = false;
-        mappingName = mixxx::widgethelper::getTextInput(this,
+        mappingName = mixxx::widgethelper::getTextInput(nullptr,
                 saveMappingTitle,
                 saveMappingLabel,
                 QLineEdit::Normal,
@@ -1007,7 +1007,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
             return QString();
         }
         if (mappingName.isEmpty()) {
-            mixxx::widgethelper::showWarningDialog(this,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     savingFailedTitle,
                     invalidNameLabel);
             continue;
@@ -1015,7 +1015,7 @@ QString DlgPrefController::askForMappingName(const QString& prefilledName) const
         // While / is allowed for the display name we can't use it for the file name.
         QString newFilePath = mappingNameToPath(userDir, mappingName);
         if (QFile::exists(newFilePath)) {
-            mixxx::widgethelper::showWarningDialog(this,
+            mixxx::widgethelper::showWarningDialog(nullptr,
                     savingFailedTitle,
                     fileExistsLabel);
             continue;
